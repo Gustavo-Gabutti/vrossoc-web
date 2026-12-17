@@ -1,0 +1,22 @@
+{
+  "name": "vrossoc-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "config": "node scripts/build-config.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "build": "npm run config && npm run sitemap",
+    "dev": "npm run config && netlify dev",
+    "check:links": "linkinator http://localhost:8888 --recurse --skip \"wa.me|instagram.com|tiktok.com\"",
+    "check:lighthouse": "lighthouse http://localhost:8888 --preset=desktop --view && lighthouse http://localhost:8888 --form-factor=mobile --view"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.5",
+    "linkinator": "^6.1.1",
+    "lighthouse": "^12.2.0",
+    "netlify-cli": "^17.36.0",
+    "sharp": "^0.33.5"
+  }
+}
