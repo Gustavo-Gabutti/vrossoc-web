@@ -6,7 +6,7 @@
   <title>Mayorista y contacto | VROSSOC Formosa</title>
   <meta name="description" content="Comprá indumentaria masculina por mayor en Formosa. Surtí tu local con Vrossoc: atención por WhatsApp y envíos a todo el país.">
   <link rel="canonical" href="https://www.vrossoc.com.ar/mayorista">
-  <meta name="theme-color" content="#0E0E10">
+  <meta name="theme-color" content="#111113">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="VROSSOC Mayorista — Surtí tu local sin vueltas">
@@ -18,9 +18,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="preload" href="/assets/fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
   <script src="/assets/js/config.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
@@ -28,58 +26,56 @@
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
 
-  <header class="navbar" id="navbar">
-    <div class="container navbar__inner">
-      <a class="brand" href="/" aria-label="VROSSOC, ir al inicio">
-        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M16 16 L32 48 L48 16" fill="none" stroke="currentColor" stroke-width="7"/></svg>
-        <span class="brand__text"><span class="brand__name">VROSSOC</span><span class="brand__tag">Indumentaria Masculina</span></span>
+  <header class="barra">
+    <div class="ancho barra__fila">
+      <a class="marca" href="/" aria-label="Vrossoc, ir al inicio">
+        <svg class="marca__rombo" viewBox="-4 -4 150 150" aria-hidden="true" focusable="false"><path d="M0 0H100V100H0ZM16 0V62M23.5 0V62M31 0V62M38 0V62M38 16H100M38 23.5H100M38 31H100M38 38H100M84 38V100M76.5 38V100M69 38V100M62 38V100M0 84H62M0 76.5H62M0 69H62M0 62H62" transform="translate(71 71) rotate(45) translate(-50 -50)" fill="none" stroke="currentColor" stroke-width="4.6" pathLength="1"/></svg>
+        <span class="marca__nombre">Vrossoc</span>
       </a>
       <nav class="nav" id="nav" aria-label="Principal">
-        <ul class="nav__list">
-          <li><a href="/">Inicio</a></li>
+        <ul class="nav__lista">
           <li><a href="/#productos">Productos</a></li>
-          <li><a href="/#nosotros">Nosotros</a></li>
-          <li><a href="/mayorista" aria-current="page">Mayorista / Contacto</a></li>
+          <li><a href="/#locales">Locales</a></li>
+          <li><a href="/mayorista" aria-current="page">Por mayor</a></li>
         </ul>
       </nav>
-      <div class="navbar__actions">
-        <button class="icon-btn nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
-          <span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span>
+      <div class="barra__acciones">
+        <button class="menu-btn" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+          <span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="contenido" class="page">
-    <section class="section">
-      <div class="container narrow">
-        <span class="badge badge--outline">Minorista y mayorista</span>
-        <h1 class="display page__title">Surtí tu local <span class="accent">sin vueltas</span></h1>
-        <p class="section__lead">La vía más rápida es WhatsApp. Si preferís, dejanos tus datos y te escribimos nosotros con la lista mayorista.</p>
+  <main id="contenido" class="pagina">
+    <section class="seccion">
+      <div class="ancho ancho--texto">
+        <h1 class="pagina__titulo">Surtí tu local</h1>
+        <p class="bajada">La vía más rápida es WhatsApp. Si preferís, dejanos tus datos y te escribimos nosotros con la lista mayorista.</p>
 
-        <a class="btn btn--primary btn--lg" href="https://wa.me/5493705068331?text=Hola%2C%20quiero%20la%20lista%20mayorista" target="_blank" rel="noopener noreferrer">Pedir lista mayorista</a>
+        <a class="btn btn--tinta" href="https://wa.me/5493705068331?text=Hola%2C%20quiero%20la%20lista%20mayorista" target="_blank" rel="noopener noreferrer">Pedir lista mayorista</a>
 
         <form class="form" id="contactForm" action="/.netlify/functions/contact" method="post" novalidate>
           <h2 class="form__title">O dejanos tus datos</h2>
 
-          <div class="field">
+          <div class="campo">
             <label for="nombre">Nombre y apellido</label>
             <input id="nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80">
-            <p class="field__error" id="nombre-error" aria-live="polite"></p>
+            <p class="campo__error" id="nombre-error" aria-live="polite"></p>
           </div>
-          <div class="field">
+          <div class="campo">
             <label for="telefono">WhatsApp (con código de área)</label>
             <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required pattern="^[0-9 +()-]{8,20}$" placeholder="3704 123456">
-            <p class="field__error" id="telefono-error" aria-live="polite"></p>
+            <p class="campo__error" id="telefono-error" aria-live="polite"></p>
           </div>
-          <div class="field">
+          <div class="campo">
             <label for="ciudad">Ciudad</label>
             <input id="ciudad" name="ciudad" type="text" autocomplete="address-level2" required maxlength="60">
-            <p class="field__error" id="ciudad-error" aria-live="polite"></p>
+            <p class="campo__error" id="ciudad-error" aria-live="polite"></p>
           </div>
-          <div class="field">
+          <div class="campo">
             <label for="tipo">Tipo de consulta</label>
             <select id="tipo" name="tipo" required>
               <option value="">Elegí una opción</option>
@@ -87,12 +83,12 @@
               <option value="minorista">Compra minorista</option>
               <option value="otro">Otra consulta</option>
             </select>
-            <p class="field__error" id="tipo-error" aria-live="polite"></p>
+            <p class="campo__error" id="tipo-error" aria-live="polite"></p>
           </div>
-          <div class="field">
+          <div class="campo">
             <label for="mensaje">Mensaje</label>
             <textarea id="mensaje" name="mensaje" rows="4" required minlength="10" maxlength="1000"></textarea>
-            <p class="field__error" id="mensaje-error" aria-live="polite"></p>
+            <p class="campo__error" id="mensaje-error" aria-live="polite"></p>
           </div>
 
           <!-- Honeypot anti-spam: invisible para personas, los bots lo completan -->
@@ -104,39 +100,32 @@
           <!-- Cloudflare Turnstile (el data-sitekey lo completa main.js desde config.js) -->
           <div class="cf-turnstile" id="turnstile" data-theme="dark"></div>
 
-          <div class="field field--check">
+          <div class="campo campo--check">
             <input id="acepto" name="acepto" type="checkbox" required>
             <label for="acepto">Acepto la <a href="/privacidad">política de privacidad</a>.</label>
           </div>
-          <p class="field__error" id="acepto-error" aria-live="polite"></p>
+          <p class="campo__error" id="acepto-error" aria-live="polite"></p>
 
-          <button class="btn btn--light btn--block" type="submit">Enviar consulta</button>
+          <button class="btn btn--tinta btn--ancho" type="submit">Enviar consulta</button>
           <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__grid">
-      <div><p class="display footer__brand">VROSSOC</p><p class="muted">Indumentaria masculina. Hecho en Formosa.</p></div>
-      <div><h2 class="footer__title">Locales</h2><address>Av. González Lelong 1390<br>Av. Somacal casi Maradona<br>Formosa Capital</address></div>
-      <div><h2 class="footer__title">Horarios</h2><p>Lun a Sáb<br>9:30–13:00 y 17:00–22:00</p></div>
-      <div><h2 class="footer__title">Contacto</h2>
-        <ul class="footer__links">
-          <li><a href="https://wa.me/5493704392709" target="_blank" rel="noopener noreferrer">WhatsApp Minorista</a></li>
-          <li><a href="https://wa.me/5493705068331" target="_blank" rel="noopener noreferrer">WhatsApp Mayorista</a></li>
-          <li><a href="https://www.instagram.com/vrossoc.ind/" target="_blank" rel="noopener noreferrer">Instagram @vrossoc.ind</a></li>
-          <li><a href="https://www.tiktok.com/@vrossoc.ind" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer__bottom">
-      <p>© <span id="year">2026</span> VROSSOC. Todos los derechos reservados.</p>
-      <ul class="footer__legal">
+  <footer class="pie">
+    <div class="ancho pie__fila">
+      <p class="pie__marca">Vrossoc <span>Indumentaria masculina</span></p>
+      <ul class="pie__links">
+        <li><a href="https://wa.me/5493704392709" target="_blank" rel="noopener noreferrer">WhatsApp minorista</a></li>
+        <li><a href="https://wa.me/5493705068331" target="_blank" rel="noopener noreferrer">WhatsApp mayorista</a></li>
+        <li><a href="https://www.instagram.com/vrossoc.ind/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+      <ul class="pie__links pie__links--legal">
         <li><a href="/privacidad">Privacidad</a></li>
         <li><a href="/terminos">Términos</a></li>
-        <li><button class="link-btn js-cookie-prefs" type="button">Cookies</button></li>
+        <li><button class="js-cookie-prefs" type="button">Cookies</button></li>
+        <li>© <span id="year">2026</span> Vrossoc</li>
       </ul>
     </div>
   </footer>
@@ -144,8 +133,8 @@
   <div class="cookie" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
     <p>Usamos cookies propias para que el sitio funcione y, si aceptás, de analítica para mejorarlo. <a href="/privacidad#cookies">Más info</a>.</p>
     <div class="cookie__actions">
-      <button class="btn btn--ghost" type="button" data-consent="rejected">Solo necesarias</button>
-      <button class="btn btn--light" type="button" data-consent="accepted">Aceptar</button>
+      <button class="btn btn--linea" type="button" data-consent="rejected">Solo necesarias</button>
+      <button class="btn btn--papel" type="button" data-consent="accepted">Aceptar</button>
     </div>
   </div>
 </body>

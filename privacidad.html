@@ -10,23 +10,37 @@
   <meta property="og:description" content="Tratamiento de datos personales y uso de cookies en vrossoc.com.ar.">
   <meta property="og:image" content="https://www.vrossoc.com.ar/assets/img/og-vrossoc.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="preload" href="/assets/fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
   <script src="/assets/js/config.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="navbar navbar--simple">
-    <div class="container navbar__inner">
-      <a class="brand" href="/" aria-label="VROSSOC, ir al inicio"><span class="brand__name">VROSSOC</span></a>
-      <a class="nav-back" href="/">← Volver al inicio</a>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="ancho barra__fila">
+      <a class="marca" href="/" aria-label="Vrossoc, ir al inicio">
+        <svg class="marca__rombo" viewBox="-4 -4 150 150" aria-hidden="true" focusable="false"><path d="M0 0H100V100H0ZM16 0V62M23.5 0V62M31 0V62M38 0V62M38 16H100M38 23.5H100M38 31H100M38 38H100M84 38V100M76.5 38V100M69 38V100M62 38V100M0 84H62M0 76.5H62M0 69H62M0 62H62" transform="translate(71 71) rotate(45) translate(-50 -50)" fill="none" stroke="currentColor" stroke-width="4.6" pathLength="1"/></svg>
+        <span class="marca__nombre">Vrossoc</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <ul class="nav__lista">
+          <li><a href="/#productos">Productos</a></li>
+          <li><a href="/#locales">Locales</a></li>
+          <li><a href="/mayorista">Por mayor</a></li>
+        </ul>
+      </nav>
+      <div class="barra__acciones">
+        <button class="menu-btn" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="contenido" class="page">
-    <article class="container narrow legal">
-      <h1 class="display page__title">Política de privacidad</h1>
+  <main id="contenido" class="pagina">
+    <article class="ancho ancho--texto legal">
+      <h1 class="pagina__titulo">Política de privacidad</h1>
       <p class="muted">Última actualización: diciembre 2026</p>
 
       <h2>1. Quiénes somos</h2>
@@ -47,20 +61,26 @@
       <h2 id="cookies">5. Cookies</h2>
       <p><strong>Necesarias:</strong> guardan tu preferencia sobre cookies (almacenamiento local). Siempre activas.</p>
       <p><strong>Analítica (opcional):</strong> Google Analytics 4, solo si las aceptás. Mide visitas de forma agregada.</p>
-      <p><button class="btn btn--ghost js-cookie-prefs" type="button">Cambiar mis preferencias</button></p>
+      <p><button class="btn btn--linea-tinta js-cookie-prefs" type="button">Cambiar mis preferencias</button></p>
 
       <h2>6. Servicios de terceros</h2>
       <p>WhatsApp (Meta), Instagram, TikTok, Cloudflare Turnstile (anti-spam) y Google Analytics tienen sus propias políticas de privacidad.</p>
     </article>
   </main>
 
-  <footer class="footer footer--compact">
-    <div class="container footer__bottom">
-      <p>© <span id="year">2026</span> VROSSOC · Formosa Capital</p>
-      <ul class="footer__legal">
-        <li><a href="/privacidad" aria-current="page">Privacidad</a></li>
+  <footer class="pie">
+    <div class="ancho pie__fila">
+      <p class="pie__marca">Vrossoc <span>Indumentaria masculina</span></p>
+      <ul class="pie__links">
+        <li><a href="https://wa.me/5493704392709" target="_blank" rel="noopener noreferrer">WhatsApp minorista</a></li>
+        <li><a href="https://wa.me/5493705068331" target="_blank" rel="noopener noreferrer">WhatsApp mayorista</a></li>
+        <li><a href="https://www.instagram.com/vrossoc.ind/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+      <ul class="pie__links pie__links--legal">
+        <li><a href="/privacidad">Privacidad</a></li>
         <li><a href="/terminos">Términos</a></li>
-        <li><a href="/mayorista">Contacto</a></li>
+        <li><button class="js-cookie-prefs" type="button">Cookies</button></li>
+        <li>© <span id="year">2026</span> Vrossoc</li>
       </ul>
     </div>
   </footer>
@@ -68,8 +88,8 @@
   <div class="cookie" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
     <p>Usamos cookies propias y, si aceptás, de analítica. <a href="/privacidad#cookies">Más info</a>.</p>
     <div class="cookie__actions">
-      <button class="btn btn--ghost" type="button" data-consent="rejected">Solo necesarias</button>
-      <button class="btn btn--light" type="button" data-consent="accepted">Aceptar</button>
+      <button class="btn btn--linea" type="button" data-consent="rejected">Solo necesarias</button>
+      <button class="btn btn--papel" type="button" data-consent="accepted">Aceptar</button>
     </div>
   </div>
 </body>
