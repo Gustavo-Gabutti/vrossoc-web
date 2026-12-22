@@ -79,7 +79,7 @@ h1, h2 { font-family: var(--titulo); font-weight: 700; line-height: 1.02; text-w
 .menu-btn span { width: 22px; height: 2px; background: currentColor; transition: transform .2s; }
 .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
-.nav { position: fixed; inset: var(--barra) 0 0; display: none; padding: 1rem; background: var(--tinta); }
+.nav { position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--barra)); overflow-y: auto; display: none; padding: 1rem; background: var(--tinta); }
 .nav.is-open { display: block; }
 .nav__lista a { display: block; padding: 1rem 0; border-bottom: 1px solid #35353A; font: 600 1.7rem/1.2 var(--titulo); text-decoration: none; }
 body.menu-open { overflow: hidden; }
@@ -241,7 +241,7 @@ html:has(.panel[open]) { overflow: hidden; }
 
 @media (min-width: 900px) {
   .menu-btn { display: none; }
-  .nav { position: static; display: block; margin-left: auto; padding: 0; }
+  .nav { position: static; display: block; height: auto; overflow: visible; margin-left: auto; padding: 0; }
   .nav__lista { display: flex; gap: 1.75rem; }
   .nav__lista a { padding: .6rem 0; border: 0; font: 600 1rem var(--texto); }
   .nav__lista a:hover, .nav__lista a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
