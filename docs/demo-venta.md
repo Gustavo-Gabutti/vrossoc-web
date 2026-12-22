@@ -45,9 +45,9 @@ Que el dueño de Vrossoc vea la web y la reconozca como suya. El cliente elige t
 
 - [x] Fotos, tipografías y logo
 - [x] Reglas del pedido, con las pruebas primero
-- [ ] Portada, carteles, catálogo y panel
-- [ ] Mismo estilo en mayorista, legales y 404
-- [ ] Revisión en navegador: celular, escritorio, teclado y consola
+- [x] Portada, carteles, catálogo y panel
+- [x] Mismo estilo en mayorista, legales y 404
+- [x] Revisión en navegador: celular, escritorio, teclado y consola
 
 ## Casos que hay que cubrir
 
