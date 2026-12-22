@@ -18,7 +18,7 @@ Que el dueño de Vrossoc vea la web y la reconozca como suya. El cliente elige t
 
 ## Diseño
 
-- **Color:** cemento `#CDCDCA`, tinta `#111113`, papel `#FFFFFF`, gris `#55555A`, violeta de los espejos del local `#4A35E8` (solo para estados: filtro, foco y pedido), rojo de cartel `#B3202E` (solo en los carteles).
+- **Color:** blanco frío `#F7F7F8` de fondo (alternativa por consultar: lavanda `#E8E6F3`), tinta `#111113`, papel `#FFFFFF`, gris `#55555A`, violeta de los espejos del local `#4A35E8` (solo para estados: filtro, foco y pedido), rojo de cartel `#B3202E` (solo en los carteles).
 - **Letra:** Cinzel, por el cartel, en títulos; Archivo en el resto. Las dos se sirven desde el sitio.
 - **Recurso propio:** el rombo de líneas del logo, dibujado en vector, que se traza al cargar la portada.
 - **Orden de la página:** portada con la fachada, carteles de la vidriera, catálogo con filtros, por mayor, locales.
