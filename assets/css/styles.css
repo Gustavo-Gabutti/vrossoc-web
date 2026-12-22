@@ -1,15 +1,15 @@
 /* ═══════════ Vrossoc ═══════════
-   Fondo claro para que resalte la ropa oscura; el negro y la serif, su cartel.
+   El fondo toma la luz lavanda de los espejos; el negro y la serif, su cartel.
    El violeta de los espejos marca estados (foco, filtro, pedido) y el rojo,
    solo los carteles de oferta. */
 @font-face { font-family: 'Cinzel'; src: url('/assets/fonts/cinzel-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: 'Archivo'; src: url('/assets/fonts/archivo-latin-wdth-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 
 :root {
-  /* Alternativa lavanda, por la luz de los espejos: #E8E6F3, #D6D3E8 y #FFFFFF */
-  --fondo: #F7F7F8;
-  --fondo-2: #E2E2E7;
-  --talle: #E8E8EC;
+  /* Alternativa blanco frío: #F7F7F8, #E2E2E7 y #E8E8EC */
+  --fondo: #E8E6F3;
+  --fondo-2: #D6D3E8;
+  --talle: #FFFFFF;
   --tinta: #111113;
   --tinta-2: #232327;
   --papel: #FFFFFF;
@@ -136,7 +136,7 @@ body.menu-open { overflow: hidden; }
 .talle { position: relative; flex: 1; cursor: pointer; }
 .talle span { display: grid; place-items: center; min-height: 44px; background: var(--talle); border: 1.5px solid transparent; border-radius: var(--radio); font-size: .95rem; font-weight: 600; }
 .talle:hover span { border-color: var(--tinta); }
-.talle input:checked + span { background: var(--papel); border-color: var(--led); color: var(--led); }
+.talle input:checked + span { background: var(--led); border-color: var(--led); color: var(--papel); }
 .talle input:focus-visible + span { outline: 3px solid var(--led); outline-offset: 2px; }
 .talles--falta .talle span { border-color: var(--cartel); }
 .prenda .btn { min-height: 44px; padding-inline: .5rem; }
@@ -175,7 +175,7 @@ html:has(.panel[open]) { overflow: hidden; }
 .panel__cabeza h2 { font-size: 1.8rem; }
 .panel__vacio, .panel__form { display: grid; gap: 1.4rem; }
 .panel__vacio { justify-items: start; }
-.renglon { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: .85rem; padding-block: .75rem; border-bottom: 1px solid #C9C9CF; }
+.renglon { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: .85rem; padding-block: .75rem; border-bottom: 1px solid #BDB9D6; }
 .renglon__foto { width: 64px; height: 80px; object-fit: cover; }
 .renglon__nombre { font-weight: 650; line-height: 1.25; }
 .renglon__detalle { color: var(--gris); font-size: .9rem; }
