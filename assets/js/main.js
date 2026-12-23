@@ -39,6 +39,34 @@
     });
   }
 
+  // Tema: oscuro por defecto; tema.js aplica el guardado antes de pintar
+  const temaBtn = document.getElementById('temaBtn');
+  const raiz = document.documentElement;
+
+  function pintarTema() {
+    temaBtn.querySelector('span').textContent = raiz.dataset.tema === 'claro' ? 'Ver en oscuro' : 'Ver en claro';
+  }
+
+  if (temaBtn) {
+    pintarTema();
+    temaBtn.hidden = false;
+    temaBtn.addEventListener('click', () => {
+      const nuevo = raiz.dataset.tema === 'claro' ? 'oscuro' : 'claro';
+      raiz.dataset.tema = nuevo;
+      try {
+        localStorage.setItem('vrossoc_tema_v1', nuevo);
+      } catch (_) {
+        // Sin almacenamiento el cambio dura lo que dura la página
+      }
+      pintarTema();
+      // En el celular el botón está dentro del menú: se cierra para ver el cambio
+      if (navToggle?.getAttribute('aria-expanded') === 'true') {
+        setMenuState(false);
+        navToggle.focus();
+      }
+    });
+  }
+
   // 2. Cookies + Google Analytics 4 condicional
   const cookieBanner = document.getElementById('cookieBanner');
   let analyticsLoaded = false;

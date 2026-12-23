@@ -18,7 +18,8 @@ Que el dueño de Vrossoc vea la web y la reconozca como suya. El cliente elige t
 
 ## Diseño
 
-- **Color:** lavanda `#E8E6F3` de fondo, por la luz de los espejos, tinta `#111113`, papel `#FFFFFF`, gris `#55555A`, violeta de los espejos del local `#4A35E8` (solo para estados: filtro, foco y pedido), rojo de cartel `#B3202E` (solo en los carteles).
+- **Color:** dos temas. El oscuro es el predeterminado: fondo `#111113`, texto `#F4F3F9` y botones lavanda. El claro usa lavanda `#E8E6F3` de fondo, por la luz de los espejos, y tinta `#111113`. El violeta marca solo estados (filtro, foco y pedido) y el rojo `#B3202E`, los carteles, que son de papel blanco en los dos temas.
+- **Cambio de tema:** botón "Ver en claro / Ver en oscuro" en la barra (en el celular, dentro del menú). Queda guardado en el navegador. Los colores están al principio de `styles.css`.
 - **Letra:** Cinzel, por el cartel, en títulos; Archivo en el resto. Las dos se sirven desde el sitio.
 - **Recurso propio:** el rombo de líneas del logo, dibujado en vector, que se traza al cargar la portada.
 - **Orden de la página:** portada con la fachada, carteles de la vidriera, catálogo con filtros, por mayor, locales.
@@ -38,7 +39,8 @@ Que el dueño de Vrossoc vea la web y la reconozca como suya. El cliente elige t
 | `assets/js/catalogo.js` | Categorías y productos |
 | `assets/js/pedido.js` | Reglas puras: agregar, cambiar, total, mensaje, leer lo guardado |
 | `assets/js/tienda.js` | Tarjetas, filtros y panel del pedido |
-| `assets/js/main.js` | Menú, cookies y formulario mayorista |
+| `assets/js/tema.js` | Aplica el tema guardado antes de pintar |
+| `assets/js/main.js` | Menú, botón de tema, cookies y formulario mayorista |
 | `tests/pedido.test.mjs` | Pruebas de las reglas (`npm test`) |
 
 ## Plan
