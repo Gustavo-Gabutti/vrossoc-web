@@ -23,7 +23,7 @@ vrossoc-web/
 ├── assets/
 │   ├── css/                # Estilos del sitio
 │   ├── img/                # Imágenes optimizadas e íconos (og, PWA)
-│   └── js/                 # Lógica frontend y config.js generado
+│   └── js/                 # Catálogo, pedido y config.js generado
 ├── netlify/
 │   └── functions/
 │       └── contact.mjs     # Función serverless para el formulario mayorista
@@ -43,3 +43,12 @@ vrossoc-web/
 ├── robots.txt
 ├── site.webmanifest
 └── sitemap.xml
+```
+
+---
+
+## Catálogo y pedidos
+
+- Los productos, talles, precios y promos se editan en `assets/js/catalogo.js`. Cada producto usa la foto `assets/img/productos/<id>.webp`.
+- El pedido termina en un mensaje de WhatsApp; sus reglas están en `assets/js/pedido.js` y se prueban con `npm test`.
+- El diseño y las decisiones de la demo están en `docs/demo-venta.md`.

@@ -39,51 +39,35 @@
     });
   }
 
-  // 2. Botón flotante de WhatsApp (minorista / mayorista)
-  const fabBtn = document.getElementById('fabBtn');
-  const fabMenu = document.getElementById('fabMenu');
+  // Tema: oscuro por defecto; tema.js aplica el guardado antes de pintar
+  const temaBtn = document.getElementById('temaBtn');
+  const raiz = document.documentElement;
 
-  function setFabState(open) {
-    if (!fabBtn || !fabMenu) return;
-    fabBtn.setAttribute('aria-expanded', String(open));
-    fabMenu.hidden = !open;
+  function pintarTema() {
+    temaBtn.querySelector('span').textContent = raiz.dataset.tema === 'claro' ? 'Ver en oscuro' : 'Ver en claro';
   }
 
-  if (fabBtn && fabMenu) {
-    fabBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = fabBtn.getAttribute('aria-expanded') === 'true';
-      setFabState(!isOpen);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('#fab')) {
-        setFabState(false);
+  if (temaBtn) {
+    pintarTema();
+    temaBtn.hidden = false;
+    temaBtn.addEventListener('click', () => {
+      const nuevo = raiz.dataset.tema === 'claro' ? 'oscuro' : 'claro';
+      raiz.dataset.tema = nuevo;
+      try {
+        localStorage.setItem('vrossoc_tema_v1', nuevo);
+      } catch (_) {
+        // Sin almacenamiento el cambio dura lo que dura la página
       }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && fabBtn.getAttribute('aria-expanded') === 'true') {
-        setFabState(false);
-        fabBtn.focus();
+      pintarTema();
+      // En el celular el botón está dentro del menú: se cierra para ver el cambio
+      if (navToggle?.getAttribute('aria-expanded') === 'true') {
+        setMenuState(false);
+        navToggle.focus();
       }
     });
   }
 
-  // 3. Consultas por WhatsApp desde tarjetas de productos
-  document.querySelectorAll('.js-consult').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const card = btn.closest('.product-card');
-      const name = card?.dataset.name || 'una prenda';
-      const price = card?.dataset.price || '';
-      const text = encodeURIComponent(
-        `Hola Vrossoc! Quiero consultar disponibilidad y talles de: ${name}${price ? ` (${price})` : ''}.`
-      );
-      window.open(`https://wa.me/5493704392709?text=${text}`, '_blank', 'noopener,noreferrer');
-    });
-  });
-
-  // 4. Cookies + Google Analytics 4 condicional
+  // 2. Cookies + Google Analytics 4 condicional
   const cookieBanner = document.getElementById('cookieBanner');
   let analyticsLoaded = false;
 
@@ -151,7 +135,7 @@
     });
   });
 
-  // 5. Inicializar Turnstile y formulario en mayorista.html
+  // 3. Inicializar Turnstile y formulario en mayorista.html
   const turnstileEl = document.getElementById('turnstile');
   if (turnstileEl && cfg.turnstileSiteKey) {
     turnstileEl.setAttribute('data-sitekey', cfg.turnstileSiteKey);
